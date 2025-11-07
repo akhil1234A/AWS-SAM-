@@ -4,8 +4,9 @@ Description: SAM app with API Gateway + Lambda + DynamoDB
 
 Globals:
   Function:
-    Timeout: 5
+    Timeout: 30
     Runtime: nodejs18.x
+
 
 Resources:
   # === Lambda: Hello ===
@@ -52,3 +53,8 @@ Resources:
           Properties:
             Path: /users
             Method: post
+
+Outputs:
+  CreateUserApi:
+    Description: "POST /users endpoint"
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/users"
